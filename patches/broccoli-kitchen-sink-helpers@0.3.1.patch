@@ -1,0 +1,21 @@
+diff --git a/index.js b/index.js
+index 4cd801e9b9148651537cbeceb02ecd1b919a7894..bd0f26819062bbdde5f74f4d284d760852a2eddb 100644
+--- a/index.js
++++ b/index.js
+@@ -2,7 +2,6 @@ var fs = require('fs')
+ var path = require('path')
+ var crypto = require('crypto')
+ var mkdirp = require('mkdirp')
+-var glob = require('glob')
+ 
+ var isWindows = process.platform === 'win32'
+ var pathSep   = path.sep
+@@ -200,7 +199,7 @@ function multiGlob (globs, globOptions) {
+     if (options.nomount && globs[i][0] === '/') {
+       throw new Error('Absolute paths not allowed (`nomount` is enabled): ' + globs[i])
+     }
+-    var matches = glob.sync(globs[i], options)
++    var matches = fs.existsSync(path.resolve(options.cwd || process.cwd(), globs[i])) ? [globs[i]] : []
+     if (matches.length === 0) {
+       throw new Error('Path or pattern "' + globs[i] + '" did not match any files')
+     }

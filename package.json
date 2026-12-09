@@ -20,7 +20,7 @@
     "concurrently": "^8.2.0",
     "prettier": "^3.0.3",
     "prettier-plugin-ember-template-tag": "^2.0.2",
-    "release-plan": "^0.18.0"
+    "release-plan": "^0.20.1"
   },
   "packageManager": "pnpm@10.2.1",
   "volta": {
@@ -53,7 +53,23 @@
       "body-parser@<1.20.9": "^1.20.9",
       "cross-spawn@<6.0.8": "^6.0.8",
       "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1",
-      "terser@>=5.0.0 <5.51.3": "^5.51.3"
+      "terser@>=5.0.0 <5.51.3": "^5.51.3",
+      "rimraf@2.6.3>glob": "-",
+      "rimraf@2.7.1>glob": "-",
+      "rimraf@3.0.2>glob": "-",
+      "babel-plugin-module-resolver@3.2.0>glob": "-",
+      "broccoli-kitchen-sink-helpers@0.2.9>glob": "-",
+      "broccoli-kitchen-sink-helpers@0.3.1>glob": "-",
+      "globby@10.0.1>glob": "-"
+    },
+    "patchedDependencies": {
+      "rimraf@2.6.3": "patches/rimraf@2.6.3.patch",
+      "rimraf@2.7.1": "patches/rimraf@2.7.1.patch",
+      "rimraf@3.0.2": "patches/rimraf@3.0.2.patch",
+      "babel-plugin-module-resolver@3.2.0": "patches/babel-plugin-module-resolver@3.2.0.patch",
+      "broccoli-kitchen-sink-helpers@0.2.9": "patches/broccoli-kitchen-sink-helpers@0.2.9.patch",
+      "broccoli-kitchen-sink-helpers@0.3.1": "patches/broccoli-kitchen-sink-helpers@0.3.1.patch",
+      "globby@10.0.1": "patches/globby@10.0.1.patch"
     }
   }
 }

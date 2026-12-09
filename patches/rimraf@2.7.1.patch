@@ -1,0 +1,28 @@
+diff --git a/rimraf.js b/rimraf.js
+index a90ad029f3ece16f4e04dbdfa811a9498dddf8db..1094156e01ebc8ad7c193964d2497a210655797f 100644
+--- a/rimraf.js
++++ b/rimraf.js
+@@ -5,11 +5,6 @@ var assert = require("assert")
+ var path = require("path")
+ var fs = require("fs")
+ var glob = undefined
+-try {
+-  glob = require("glob")
+-} catch (_err) {
+-  // treat glob as optional.
+-}
+ var _0666 = parseInt('666', 8)
+ 
+ var defaultGlobOpts = {
+@@ -42,10 +37,7 @@ function defaults (options) {
+   if (options.glob === false) {
+     options.disableGlob = true
+   }
+-  if (options.disableGlob !== true && glob === undefined) {
+-    throw Error('glob dependency not found, set `options.disableGlob = true` if intentional')
+-  }
+-  options.disableGlob = options.disableGlob || false
++  options.disableGlob = true
+   options.glob = options.glob || defaultGlobOpts
+ }
+ 

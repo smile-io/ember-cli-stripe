@@ -1,0 +1,33 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+deleted file mode 100644
+index e27054b019e0d13dba1c5b9eb48cf6a56e4afdbd..0000000000000000000000000000000000000000
+diff --git a/lib/normalizeOptions.js b/lib/normalizeOptions.js
+index c30d2ecdde259e45188952c85ecd06ad8b5efd07..047fb3a19179ab14feef71411d9c9cdbbb53ab1b 100644
+--- a/lib/normalizeOptions.js
++++ b/lib/normalizeOptions.js
+@@ -11,8 +11,6 @@ var _reselect = require("reselect");
+ 
+ var _findBabelConfig = _interopRequireDefault(require("find-babel-config"));
+ 
+-var _glob = _interopRequireDefault(require("glob"));
+-
+ var _pkgUp = _interopRequireDefault(require("pkg-up"));
+ 
+ var _utils = require("./utils");
+@@ -54,15 +52,7 @@ function normalizeRoot(optsRoot, cwd) {
+   }
+ 
+   const rootArray = Array.isArray(optsRoot) ? optsRoot : [optsRoot];
+-  return rootArray.map(dirPath => _path.default.resolve(cwd, dirPath)).reduce((resolvedDirs, absDirPath) => {
+-    if (_glob.default.hasMagic(absDirPath)) {
+-      const roots = _glob.default.sync(absDirPath).filter(resolvedPath => _fs.default.lstatSync(resolvedPath).isDirectory());
+-
+-      return [...resolvedDirs, ...roots];
+-    }
+-
+-    return [...resolvedDirs, absDirPath];
+-  }, []);
++  return rootArray.map(dirPath => _path.default.resolve(cwd, dirPath));
+ }
+ 
+ function getAliasTarget(key, isKeyRegExp) {
