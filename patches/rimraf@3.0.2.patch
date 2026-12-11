@@ -1,0 +1,31 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+deleted file mode 100644
+index f116f1414d76ddfe643ec9a55806ae4ac35c8f38..0000000000000000000000000000000000000000
+diff --git a/rimraf.js b/rimraf.js
+index 34da4171d755982aa94a42e316d24fbc3b8ff1dd..ec335e958d1c076f97036333c26d67d7651eafb5 100644
+--- a/rimraf.js
++++ b/rimraf.js
+@@ -2,11 +2,6 @@ const assert = require("assert")
+ const path = require("path")
+ const fs = require("fs")
+ let glob = undefined
+-try {
+-  glob = require("glob")
+-} catch (_err) {
+-  // treat glob as optional.
+-}
+ 
+ const defaultGlobOpts = {
+   nosort: true,
+@@ -38,10 +33,7 @@ const defaults = options => {
+   if (options.glob === false) {
+     options.disableGlob = true
+   }
+-  if (options.disableGlob !== true && glob === undefined) {
+-    throw Error('glob dependency not found, set `options.disableGlob = true` if intentional')
+-  }
+-  options.disableGlob = options.disableGlob || false
++  options.disableGlob = true
+   options.glob = options.glob || defaultGlobOpts
+ }
+ 

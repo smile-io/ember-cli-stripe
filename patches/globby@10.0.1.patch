@@ -1,0 +1,20 @@
+diff --git a/index.js b/index.js
+index 764441ccd1c334a149848f51ece9c0d4effd79f2..35040571189f872f2316990ff7a4665c46adf113 100644
+--- a/index.js
++++ b/index.js
+@@ -2,7 +2,6 @@
+ const fs = require('fs');
+ const arrayUnion = require('array-union');
+ const merge2 = require('merge2');
+-const glob = require('glob');
+ const fastGlob = require('fast-glob');
+ const dirGlob = require('dir-glob');
+ const gitignore = require('./gitignore');
+@@ -173,6 +172,6 @@ module.exports.generateGlobTasks = generateGlobTasks;
+ 
+ module.exports.hasMagic = (patterns, options) => []
+ 	.concat(patterns)
+-	.some(pattern => glob.hasMagic(pattern, options));
++	.some(pattern => fastGlob.isDynamicPattern(pattern, options));
+ 
+ module.exports.gitignore = gitignore;

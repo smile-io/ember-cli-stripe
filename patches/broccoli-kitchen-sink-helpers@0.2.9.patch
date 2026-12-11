@@ -1,0 +1,24 @@
+diff --git a/.npmignore b/.npmignore
+deleted file mode 100644
+index 3c3629e647f5ddf82548912e337bea9826b434af..0000000000000000000000000000000000000000
+diff --git a/index.js b/index.js
+index 2a0e2f7e6390ffa259f56d37b2034aad1692a033..31b22168bcdbd1b9299387eaa38d27e352a2c15e 100644
+--- a/index.js
++++ b/index.js
+@@ -2,7 +2,6 @@ var fs = require('fs')
+ var path = require('path')
+ var crypto = require('crypto')
+ var mkdirp = require('mkdirp')
+-var glob = require('glob')
+ 
+ var isWindows = process.platform === 'win32'
+ var pathSep   = path.sep
+@@ -199,7 +198,7 @@ function multiGlob (globs, globOptions) {
+     if (options.nomount && globs[i][0] === '/') {
+       throw new Error('Absolute paths not allowed (`nomount` is enabled): ' + globs[i])
+     }
+-    var matches = glob.sync(globs[i], options)
++    var matches = fs.existsSync(path.resolve(options.cwd || process.cwd(), globs[i])) ? [globs[i]] : []
+     if (matches.length === 0) {
+       throw new Error('Path or pattern "' + globs[i] + '" did not match any files')
+     }

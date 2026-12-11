@@ -1,0 +1,22 @@
+diff --git a/rimraf.js b/rimraf.js
+index e80dd10693f8f6f9608eb9125d9cf41bdbb4bbd6..1094156e01ebc8ad7c193964d2497a210655797f 100644
+--- a/rimraf.js
++++ b/rimraf.js
+@@ -4,7 +4,7 @@ rimraf.sync = rimrafSync
+ var assert = require("assert")
+ var path = require("path")
+ var fs = require("fs")
+-var glob = require("glob")
++var glob = undefined
+ var _0666 = parseInt('666', 8)
+ 
+ var defaultGlobOpts = {
+@@ -37,7 +37,7 @@ function defaults (options) {
+   if (options.glob === false) {
+     options.disableGlob = true
+   }
+-  options.disableGlob = options.disableGlob || false
++  options.disableGlob = true
+   options.glob = options.glob || defaultGlobOpts
+ }
+ 
